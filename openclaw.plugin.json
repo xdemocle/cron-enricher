@@ -3,9 +3,20 @@
     "name": "Cron Enricher",
     "description": "Intercepts 'cron add' calls and injects validation + best practices (schedule syntax, sessionTarget, delivery mode, timeoutSeconds, timezone). Based on safety-guards pattern.",
     "version": "1.0.0",
+    "activation": {
+        "onStartup": true
+    },
     "configSchema": {
         "type": "object",
         "additionalProperties": false,
         "properties": {}
+    },
+    "contracts": {
+        "tools": ["cron_validate"]
+    },
+    "toolMetadata": {
+        "cron_validate": {
+            "optional": true
+        }
     }
 }
